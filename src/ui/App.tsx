@@ -120,6 +120,7 @@ export function App() {
     if (from === 'form' && route !== 'form') formScroll.current = window.scrollY;
     requestAnimationFrame(() => {
       window.scrollTo(0, route === 'form' && from !== 'form' ? formScroll.current : 0);
+      if (from === route) return;
       const heading = document.querySelector<HTMLElement>('main h1');
       if (heading) {
         heading.tabIndex = -1;
