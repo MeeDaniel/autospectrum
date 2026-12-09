@@ -37,7 +37,7 @@ describe('audit record', () => {
     let parameters: unknown[] = [];
     const db = { async query(sql: string, values: unknown[]) {
       statement = sql; parameters = values;
-      return { rows: [{ id: 8, actor_id: 'staff-1', ...(sql.includes('LEFT JOIN staff_users') ? { actor_login: 'desk' } : {}), action: 'booking.update', entity: 'booking', entity_id: 'booking-1', details: { status: 'confirmed' }, created_at: new Date('2026-10-12T00:00:00Z') }] };
+      return { rows: [{ id: '8', actor_id: 'staff-1', ...(sql.includes('LEFT JOIN staff_users') ? { actor_login: 'desk' } : {}), action: 'booking.update', entity: 'booking', entity_id: 'booking-1', details: { status: 'confirmed' }, created_at: new Date('2026-10-12T00:00:00Z') }] };
     } };
     const rows = await listAudit(db as never, { actorId: 'staff-1', entity: 'booking', beforeId: 9, limit: 20 });
     expect(parameters).toEqual(['staff-1', 'booking', 9, 20]);
@@ -45,6 +45,7 @@ describe('audit record', () => {
     expect(statement).toContain('entity = $2');
     expect(statement).toContain('id < $3');
     expect(rows[0].details).toEqual({ status: 'confirmed' });
+    expect(rows[0].id).toBe('8');
     expect(rows[0].actor_login).toBe('desk');
   });
 });

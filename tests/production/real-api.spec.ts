@@ -89,6 +89,9 @@ test('TLS session cookies enforce staff/operator roles and operator account mana
   await page.getByLabel('Пароль').fill(operatorPassword!);
   await page.getByRole('button', { name: 'Войти' }).click();
   await expect(page.getByRole('link', { name: 'Сотрудники' })).toBeVisible();
+  await page.getByRole('link', { name: 'История действий' }).click();
+  const accountCreated = page.getByRole('row').filter({ hasText: created.id });
+  await expect(accountCreated.getByText('Сотрудник создан', { exact: true })).toBeVisible();
 });
 
 test('PostgreSQL filters find a matching booking beyond the first 50 rows', async () => {
