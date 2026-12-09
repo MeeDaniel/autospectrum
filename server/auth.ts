@@ -145,7 +145,7 @@ export async function appendAudit(db: Queryable, actorId: string | null, action:
 }
 
 export type AuditEntry = {
-  id: number;
+  id: string;
   actor_id: string | null;
   actor_login: string | null;
   action: string;

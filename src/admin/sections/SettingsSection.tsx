@@ -6,7 +6,15 @@ import { fromSettings, toSettings, type DayDraft, type ScheduleDraft } from './s
 import { ImpactWarning } from './CatalogSections';
 import { ActionBar, Field, Notice, Panel, isDirty, messageOf, useUnsavedChanges } from './common';
 
-const weekdayNames = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+const weekdays = [
+  [1, 'Понедельник'],
+  [2, 'Вторник'],
+  [3, 'Среда'],
+  [4, 'Четверг'],
+  [5, 'Пятница'],
+  [6, 'Суббота'],
+  [0, 'Воскресенье'],
+] as const;
 const freshDay = (): DayDraft => ({ closed: false, start: '09:00', end: '18:00', breaks: [] });
 
 function DayFields({ value, onChange }: { value: DayDraft; onChange: (next: DayDraft) => void }) {
@@ -74,7 +82,7 @@ export function SettingsSection({ snapshot, reload }: { snapshot: AdminSnapshot;
     {error && <Notice kind="error">{error}</Notice>}{success && <Notice kind="success">{success}</Notice>}
     <form onSubmit={save} class="admin-stack">
       <Panel><h2>График по дням недели</h2><p>Рабочее время и перерывы действуют для всех категорий.</p></Panel>
-      {weekdayNames.map((name, day) => <Panel key={day}><h3>{name}</h3><DayFields value={draft.weekdays[day]} onChange={value => updateWeekday(day, value)} /></Panel>)}
+      {weekdays.map(([day, name]) => <Panel key={day}><h3>{name}</h3><DayFields value={draft.weekdays[day]} onChange={value => updateWeekday(day, value)} /></Panel>)}
       <Panel><h2>Отдельные даты</h2><p>Расписание даты полностью заменяет обычный график дня.</p>
         <div class="admin-form-grid"><Field label="Дата"><input type="date" value={newDate} onInput={event => setNewDate(event.currentTarget.value)} /></Field><button type="button" class="button secondary" disabled={!validDate(newDate) || Boolean(draft.exceptions[newDate])} onClick={() => { if (validDate(newDate)) { updateException(newDate, freshDay()); setNewDate(''); } }}>+ Добавить дату</button></div>
         {Object.entries(draft.exceptions).sort(([a], [b]) => a.localeCompare(b)).map(([date, value]) => <div class="admin-stack" key={date}><div class="admin-section-top"><h3>{date}</h3><button type="button" class="admin-danger" onClick={() => setDraft(previous => ({ ...previous, exceptions: Object.fromEntries(Object.entries(previous.exceptions).filter(([key]) => key !== date)) }))}>Удалить исключение</button></div><DayFields value={value} onChange={next => updateException(date, next)} /></div>)}

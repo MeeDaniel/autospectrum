@@ -70,6 +70,9 @@ test('operator edits the catalog and schedule and sees affected requests', async
   await expect(page.getByText('Полировка')).toBeVisible();
 
   await page.getByRole('link', { name: 'Настройки' }).click();
+  await expect(page.getByRole('heading', { level: 3 })).toHaveText([
+    'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье',
+  ]);
   const monday = page.locator('.admin-panel').filter({ has: page.getByRole('heading', { name: 'Понедельник' }) });
   await monday.getByRole('button', { name: '+ Перерыв' }).click();
   await monday.locator('.admin-break-row').last().getByLabel('Перерыв с').fill('15:00');

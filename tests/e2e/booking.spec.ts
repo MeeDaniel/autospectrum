@@ -197,6 +197,16 @@ test('a screen change moves keyboard focus to its heading', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Выберите дату и время' })).toBeFocused();
 });
 
+for (const path of ['/', '/#/']) {
+  test(`opening the booking form at ${path} leaves the heading unfocused`, async ({ page }) => {
+    await page.goto(path);
+    const heading = page.getByRole('heading', { name: 'Запишитесь в АвтоСпектр' });
+    await expect(heading).toBeVisible();
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await expect(heading).not.toBeFocused();
+  });
+}
+
 test('invalid submission focuses the first field to correct', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Далее' }).click();

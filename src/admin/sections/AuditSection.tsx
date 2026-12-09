@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { demoMode, listAudit } from '../../data/runtime';
 
 type AuditItem = {
-  id: number;
+  id: string;
   actor_id: string | null;
   actor_login: string | null;
   action: string;
@@ -36,10 +36,10 @@ function actionLabel(item: AuditItem): string {
   return entity && action ? `${entity} ${action}` : item.action;
 }
 
-function isAuditItem(value: unknown): value is AuditItem {
+export function isAuditItem(value: unknown): value is AuditItem {
   if (!value || typeof value !== 'object') return false;
   const item = value as Record<string, unknown>;
-  return typeof item.id === 'number' && typeof item.action === 'string' && typeof item.entity === 'string' && typeof item.created_at === 'string';
+  return typeof item.id === 'string' && typeof item.action === 'string' && typeof item.entity === 'string' && typeof item.created_at === 'string';
 }
 
 function displayTime(value: string): string {
